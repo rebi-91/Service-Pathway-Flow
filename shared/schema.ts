@@ -1,18 +1,27 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, jsonb, timestamp } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// === TABLE DEFINITIONS ===
+export const assessments = pgTable("assessments", {
+  id: serial("id").primaryKey(),
+  service: text("service").notNull(), // 'uti' or 'impetigo'
+  ageBand: text("age_band").notNull(),
+  outcome: text("outcome").notNull(), // The final recommendation
+  pathway: jsonb("pathway").notNull(), // The questions asked and answers given
+  createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+// === SCHEMAS ===
+export const insertAssessmentSchema = createInsertSchema(assessments).omit({ 
+  id: true, 
+  createdAt: true 
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+// === TYPES ===
+export type Assessment = typeof assessments.$inferSelect;
+export type InsertAssessment = z.infer<typeof insertAssessmentSchema>;
+
+// API Types
+export type CreateAssessmentRequest = InsertAssessment;
+export type AssessmentResponse = Assessment;
