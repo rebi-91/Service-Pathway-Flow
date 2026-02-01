@@ -11,6 +11,25 @@ type Step = "service" | "age" | "flow";
 type ServiceType = "uti" | "impetigo";
 type AgeBand = "<1 year" | "1-15 years" | "16-64 years" | "65+ years";
 
+// --- Global Styles for standalone use ---
+const GlobalStyles = () => (
+  <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap');
+    
+    :root {
+      --font-body: 'Inter', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --background: 222 47% 11%;
+      --foreground: 210 40% 98%;
+      --card: 224 71% 4%;
+      --primary: 217 91% 60%;
+    }
+
+    .font-sans { font-family: var(--font-body); }
+    .font-display { font-family: var(--font-display); }
+  `}</style>
+);
+
 interface PathwayNode {
   id: string;
   question: string;
@@ -138,6 +157,7 @@ const Layout = ({ children, activePage, onNavigate }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen bg-[#000000] text-white flex flex-col md:flex-row font-sans">
+      <GlobalStyles />
       <nav className="w-full md:w-64 bg-[#141414] border-b md:border-b-0 md:border-r border-white/10 p-4 flex flex-col shrink-0 z-50">
         <div className="flex items-center gap-3 px-2 mb-8 mt-2">
           <div className="w-10 h-10 rounded-xl bg-[#1d4ed8] flex items-center justify-center shadow-lg shadow-blue-500/20">
@@ -234,7 +254,7 @@ export default function PharmacyFirstApp() {
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider">
               NHS Pharmacy First
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-display font-bold text-white tracking-tight">
               Clinical Assessment <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">
                 Protocol System
@@ -265,7 +285,7 @@ export default function PharmacyFirstApp() {
           <AnimatePresence mode="wait">
             {assessmentStep === "service" && (
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-6">
-                <h2 className="text-3xl font-bold">Select Service</h2>
+                <h2 className="text-3xl font-display font-bold">Select Service</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <ServiceButton title="Uncomplicated UTI" subtitle="Women 16-64 years" icon={Stethoscope} onClick={() => { setSelectedService("uti"); setAssessmentStep("age"); }} />
                   <ServiceButton title="Impetigo" subtitle="Adults and Children >1 year" icon={AlertTriangle} onClick={() => { setSelectedService("impetigo"); setAssessmentStep("age"); }} />
@@ -277,7 +297,7 @@ export default function PharmacyFirstApp() {
               <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="space-y-6">
                 <div className="flex items-center gap-4">
                   <button onClick={() => setAssessmentStep("service")} className="p-2 hover:bg-white/5 rounded-full"><ArrowLeft /></button>
-                  <h2 className="text-3xl font-bold">Patient Age</h2>
+                  <h2 className="text-3xl font-display font-bold">Patient Age</h2>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {["<1 year", "1-15 years", "16-64 years", "65+ years"].map((age) => (
@@ -350,7 +370,7 @@ export default function PharmacyFirstApp() {
 
       {currentPage === "history" && (
         <div className="space-y-8">
-          <h1 className="text-3xl font-bold">Assessment History</h1>
+          <h1 className="text-3xl font-display font-bold">Assessment History</h1>
           <div className="grid gap-4">
             {assessments.length === 0 ? (
               <div className="text-center py-20 text-gray-500">
@@ -384,7 +404,7 @@ function HomeCard({ onClick, title, description, icon: Icon, action, variant = "
   return (
     <button onClick={onClick} className={`group relative overflow-hidden rounded-3xl p-8 h-full text-left transition-all hover:-translate-y-1 ${isPrimary ? 'bg-gradient-to-br from-blue-600 to-blue-800' : 'bg-[#141414] border border-white/10 hover:border-white/20'}`}>
       <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-6 ${isPrimary ? 'bg-white/20' : 'bg-white/5 text-blue-500'}`}><Icon className="w-6 h-6" /></div>
-      <h3 className="text-2xl font-bold mb-3">{title}</h3>
+      <h3 className="text-2xl font-display font-bold mb-3">{title}</h3>
       <p className={`mb-8 text-sm ${isPrimary ? 'text-blue-100' : 'text-gray-400'}`}>{description}</p>
       <div className="flex items-center gap-2 font-semibold text-sm">
         <span>{action}</span>
@@ -399,7 +419,7 @@ function ServiceButton({ title, subtitle, icon: Icon, onClick }: { title: string
     <button onClick={onClick} className="flex flex-col items-center justify-center p-8 rounded-2xl bg-[#141414] border border-white/10 hover:border-blue-500 hover:bg-white/5 transition-all text-center space-y-4 group">
       <div className="w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 group-hover:scale-110 transition-transform"><Icon className="w-8 h-8" /></div>
       <div>
-        <h3 className="text-xl font-bold">{title}</h3>
+        <h3 className="text-xl font-display font-bold">{title}</h3>
         <p className="text-sm text-gray-500 mt-1">{subtitle}</p>
       </div>
     </button>
